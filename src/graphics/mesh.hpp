@@ -9,7 +9,7 @@ using Indices = std::vector<uint32_t>;
 class Mesh {
 private:
     Vertices vertices_;
-    Indices indices;
+    Indices indices_;
     uint32_t vao_, vbo_, ebo_;
 
     void initialize();
@@ -17,6 +17,9 @@ private:
 public:
     explicit Mesh(const Vertices &vertices)
         : vertices_(vertices) { initialize(); }
+
+    Mesh(const Vertices &vertices, const Indices &indices)
+        : vertices_(vertices), indices_(indices) { initialize(); }
 
     Mesh(const Mesh &other);
     Mesh &operator=(const Mesh &other);

@@ -4,10 +4,15 @@
 void Mesh::initialize() {
     glCreateVertexArrays(1, &vao_);
     glCreateBuffers(1, &vbo_);
-    glCreateBuffers(1, &ebo_);
 
     glNamedBufferStorage(vbo_, count() * sizeof(Vertex), data(), 0);
     glVertexArrayVertexBuffer(vao_, 0, vbo_, 0, sizeof(Vertex));
+
+    if (!indices_.empty()) {
+        glCreateBuffers(1, &ebo_);
+        glNamedBufferStorage(ebo_, indices_.size() * sizeof(uint32_t), indices_.data(), 0);
+        glVertexArrayElementBuffer(vao_, ebo_);
+    }
 
     glVertexArrayAttribBinding(vao_, 0, 0);
     glVertexArrayAttribFormat(vao_, 0, 3, GL_FLOAT, GL_FALSE, offsetof(Vertex, pos));
@@ -23,5 +28,9 @@ void Mesh::bind() {
 }
 
 void Mesh::draw() {
-    glDrawArrays(GL_TRIANGLES, 0, count());
+    if (!indices_.empty()) {
+        glDrawElements(GL_TRIANGLES, indices_.size(), GL_UNSIGNED_INT, nullptr);
+    } else {
+        glDrawArrays(GL_TRIANGLES, 0, count());   
+    }
 }

@@ -45,9 +45,10 @@ add_executable(${PROJECT_NAME} ${SOURCES})
 
 set(INCLUDE_DIRS 
     src/graphics
+    extern
 )
 
-target_include_directories(${PROJECT_NAME} PRIVATE src/graphics)
+target_include_directories(${PROJECT_NAME} PRIVATE ${INCLUDE_DIRS})
 
 set(GLAD_SOURCE_DIR extern/glad/src)
 set(GLAD_INCLUDE_DIR extern/glad/include)

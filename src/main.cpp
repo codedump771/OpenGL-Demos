@@ -1,3 +1,6 @@
+#define STB_IMAGE_IMPLEMENTATION
+#include <stb_image/stb_image.h>
+
 #include "mesh.hpp"
 #include "shader_program.hpp"
 #include <SDL3/SDL.h>
@@ -51,19 +54,20 @@ int main() {
     glCreateVertexArrays(1, &vao);
     glCreateBuffers(1, &vbo);
 
-    Mesh pyramid = Mesh({ { { -0.5f, -0.5f, 0.5f }, { 1.0f, 0.0f, 0.0f } },
-        { { 0.5f, -0.5f, 0.5f }, { 0.0f, 1.0f, 0.0f } },
-        { { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 1.0f } },
-        { { -0.5f, -0.5f, -0.5f }, { 0.0f, 1.0f, 0.0f } },
-        { { 0.5f, -0.5f, -0.5f }, { 1.0f, 0.0f, 0.0f } },
-        { { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 1.0f } },
-        { { -0.5f, -0.5f, 0.5f }, { 1.0f, 0.0f, 0.0f } },
-        { { -0.5f, -0.5f, -0.5f }, { 0.0f, 1.0f, 0.0f } },
-        { { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 1.0f } },
-        { { 0.5f, -0.5f, 0.5f }, { 0.0f, 1.0f, 0.0f } },
-        { { 0.5f, -0.5f, -0.5f }, { 1.0f, 0.0f, 0.0f } },
-        { { 0.0f, 0.5f, 0.0f }, { 0.0f, 0.0f, 1.0f } } });
+    Vertices pyramid_vertices {
+        {{0.5f, -0.5f, 0.5f}, {0.0f, 1.0f, 0.0f}},
+        {{-0.5f, -0.5f, 0.5f}, {1.0f, 0.0f, 0.0f}},
+        {{0.5f, -0.5f, -0.5f}, {1.0f, 0.0f, 0.0f}},
+        {{-0.5f, -0.5f, -0.5f}, {0.0f, 1.0f, 0.0f}},
+        {{0.0f, 0.5f, 0.0f}, {0.0f, 0.0f, 1.0f}}
+    };
 
+    Indices pyramid_indices {
+        0, 4, 1, 0, 4, 2, 2, 4, 3, 3, 4, 1
+    };
+    
+    Mesh pyramid = Mesh(std::move(pyramid_vertices), std::move(pyramid_indices));
+    
     pyramid.bind();
 
     Shaders shaders;
