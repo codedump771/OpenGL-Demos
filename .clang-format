@@ -5,6 +5,7 @@ UseTab: Never
 ColumnLimit: 0
 BreakBeforeBraces: Attach
 AccessModifierOffset: -4
-PointerAlignment: Right
+PointerAlignment: Left
+ReferenceAlignment: Left
 DerivePointerAlignment: false
 SpaceAfterCStyleCast: true

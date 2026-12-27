@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(donut LANGUAGES CXX C)
+project(opengl_demos LANGUAGES CXX C)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_C_STANDARD 11)
@@ -34,31 +34,40 @@ FetchContent_MakeAvailable(glm)
 
 find_package(OpenGL REQUIRED)
 
-set(SOURCES 
-    src/main.cpp
-    src/io.cpp
-    src/shader_program.cpp
-    src/graphics/mesh.cpp
-)
-
-add_executable(${PROJECT_NAME} ${SOURCES})
-
-set(INCLUDE_DIRS 
-    src/graphics
+set(INCLUDE_DIRS
+    src/utils
     extern
 )
-
-target_include_directories(${PROJECT_NAME} PRIVATE ${INCLUDE_DIRS})
 
 set(GLAD_SOURCE_DIR extern/glad/src)
 set(GLAD_INCLUDE_DIR extern/glad/include)
 add_library(glad STATIC ${GLAD_SOURCE_DIR}/gl.c)
 target_include_directories(glad PUBLIC ${GLAD_INCLUDE_DIR})
 
-target_link_libraries(${PROJECT_NAME} PRIVATE 
+set(SOURCES
+    src/utils/mesh.cpp
+    src/utils/shader_program.cpp
+)
+
+add_library(${PROJECT_NAME} STATIC ${SOURCES})
+
+target_include_directories(${PROJECT_NAME} PUBLIC ${INCLUDE_DIRS})
+
+target_link_libraries(${PROJECT_NAME} PUBLIC 
     SDL3::SDL3
     glm::glm 
     OpenGL::GL 
     glad 
+)
+
+set(DEMOS "src/demos")
+
+function(add_demo name) 
+    add_executable(${name} ${ARGN})
+    target_link_libraries(${name} PRIVATE ${PROJECT_NAME})
+endfunction()
+
+add_demo(camera_demo
+    ${DEMOS}/camera_demo/camera_demo.cpp
 )
 
