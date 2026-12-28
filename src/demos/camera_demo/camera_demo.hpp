@@ -8,9 +8,9 @@
 
 class CameraDemo : public Demo {
 public:
-    ~CameraDemo() override;
+    ~CameraDemo();
 
-    [[nodiscard]] bool init() override;
+    bool init() override;
     void run() override;
 
 private:
@@ -35,8 +35,8 @@ private:
     
     uint32_t texture_ { 0 };
 
-    void cleanup();
-    void handle_input();
+    void cleanup() override;
+    void handle_input() override;
     void handle_mouse_motion(const SDL_Event& event);
     glm::mat4 look_at(const glm::vec3& pos, const glm::vec3& direction, const glm::vec3& up);
     glm::quat orientation_quat(float yaw, float pitch);

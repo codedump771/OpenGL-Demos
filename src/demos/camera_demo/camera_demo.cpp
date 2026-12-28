@@ -15,7 +15,7 @@ CameraDemo::~CameraDemo() {
     cleanup();
 }
 
-[[nodiscard]] bool CameraDemo::init() {
+bool CameraDemo::init() {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         std::println("[ERROR] SDL_Init failed: {}", SDL_GetError());
         return false;
@@ -78,7 +78,7 @@ CameraDemo::~CameraDemo() {
 
 void CameraDemo::run() {
     Mesh cube = Mesh::cube();
-    ShaderProgram shader("./shaders/shader.vert", "./shaders/shader.frag");
+    ShaderProgram shader("src/demos/camera_demo/camera.vert", "src/demos/camera_demo/camera.frag");
     shader.use();
 
     const glm::mat4 projection = glm::perspective(

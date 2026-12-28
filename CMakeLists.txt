@@ -71,3 +71,6 @@ add_demo(camera_demo
     ${DEMOS}/camera_demo/camera_demo.cpp
 )
 
+add_demo(phong_lighting
+    ${DEMOS}/phong_lighting/phong_lighting.cpp
+)
