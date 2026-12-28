@@ -31,7 +31,6 @@ public:
 
     void bind();
     void draw();
-    void calculate_normals();
 
     static Mesh cube();
 };

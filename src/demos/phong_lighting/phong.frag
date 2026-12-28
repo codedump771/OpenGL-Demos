@@ -9,8 +9,8 @@ in vec3 eye_normal;
 
 vec3 ligh_position = vec3(1.2f, 1.0f, 2.0f);
 vec3 specular = vec3(1.0f, 1.0f, 1.0f);
-vec3 diffuse = vec3(0.7f, 0.6f, 0.5f);
-vec3 ambient = vec3(0.7f, 0.0f, 0.0f);
+vec3 diffuse = vec3(0.7f, 0.7f, 0.7f);
+vec3 ambient = vec3(0.6f, 0.6f, 0.6f);
 
 vec3 specular_ref = vec3(1.0f, 1.0f, 1.0f);
 vec3 diffuse_ref = vec3(1.0f, 0.5f, 0.0f);
@@ -23,10 +23,9 @@ void main() {
     vec3 light_position_eye = vec3(view * vec4(ligh_position, 1.0f));
     vec3 distance_to_light_eye = light_position_eye - eye_position;
     vec3 direction_to_light_eye = normalize(distance_to_light_eye);
-    float dot_prod = dot(direction_to_light_eye, eye_normal);
-    dot_prod = max(dot_prod, 0.0f);
+    float diffuse_comp = max(dot(eye_normal, direction_to_light_eye), 0.0f);
 
-    vec3 diffuse_intensity = diffuse * diffuse_ref * dot_prod;
+    vec3 diffuse_intensity = diffuse * diffuse_ref * diffuse_comp;
 
     vec3 reflection_eye = reflect(-direction_to_light_eye, eye_normal);
     vec3 surface_to_viewer_eye = normalize(-eye_position);

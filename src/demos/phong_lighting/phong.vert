@@ -12,6 +12,6 @@ out vec3 eye_normal;
 
 void main() {
     eye_position = vec3(view * model * vec4(a_pos, 1.0f));
-    eye_normal = vec3(view * model * vec4(a_norm, 0.0f));
+    eye_normal = normalize(vec3(view * model * vec4(a_norm, 0.0f)));
     gl_Position = projection * view * model * vec4(a_pos, 1.0f);
 }

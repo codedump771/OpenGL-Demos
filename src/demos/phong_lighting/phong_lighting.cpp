@@ -49,7 +49,6 @@ bool PhongLighting::init() {
 void PhongLighting::run() {
 
     Mesh cube = Mesh::cube();
-    cube.calculate_normals();
     ShaderProgram shader(VERT_SHADER_DIR, FRAG_SHADER_DIR);
     shader.use();
 
@@ -76,7 +75,7 @@ void PhongLighting::run() {
         
         float time = static_cast<float>(SDL_GetTicks()) / 1000.0f;
 
-        model = glm::rotate(model, 0.01f, glm::vec3(0.0f, 1.0f, 0.0f));
+        model = glm::rotate(model, 0.01f, glm::vec3(1.0f, 0.0f, 1.0f));
         shader.set_mat4("model", model);
 
         shader.use();
