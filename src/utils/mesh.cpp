@@ -5,6 +5,8 @@ void Mesh::initialize() {
     glCreateVertexArrays(1, &vao_);
     glCreateBuffers(1, &vbo_);
 
+    calculate_normals();
+    
     glNamedBufferStorage(vbo_, count() * sizeof(Vertex), data(), 0);
     glVertexArrayVertexBuffer(vao_, 0, vbo_, 0, sizeof(Vertex));
 

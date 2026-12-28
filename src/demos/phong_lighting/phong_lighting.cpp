@@ -49,7 +49,8 @@ bool PhongLighting::init() {
 void PhongLighting::run() {
 
     Mesh cube = Mesh::cube();
-    ShaderProgram shader("./shaders/shader.vert", "./shaders/shader.frag");
+    cube.calculate_normals();
+    ShaderProgram shader(VERT_SHADER_DIR, FRAG_SHADER_DIR);
     shader.use();
 
     const glm::mat4 projection = glm::perspective(
@@ -63,11 +64,23 @@ void PhongLighting::run() {
     model = glm::translate(model, glm::vec3(0.0f, 0.0f, -1.0f));
     shader.set_mat4("model", model);
 
+    glm::mat4 view = glm::mat4(1.0f);
+    view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
+    shader.set_mat4("view", view);
+    
     while (running_) {
         handle_input();
 
         glClearColor(0.2f, 0.6f, 0.8f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);       
+        
+        float time = static_cast<float>(SDL_GetTicks()) / 1000.0f;
+
+        model = glm::rotate(model, 0.01f, glm::vec3(0.0f, 1.0f, 0.0f));
+        shader.set_mat4("model", model);
+
+        shader.use();
+        cube.bind();
 
         cube.draw();
         
