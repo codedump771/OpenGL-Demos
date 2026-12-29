@@ -4,10 +4,10 @@ uniform mat4 view;
 
 out vec4 frag_color;
 
-in vec3 eye_position;
-in vec3 eye_normal;
+in vec3 frag_position;
+in vec3 normal;
 
-vec3 ligh_position = vec3(1.2f, 1.0f, 2.0f);
+vec3 light_position = vec3(1.2f, 1.0f, 2.0f);
 vec3 specular = vec3(1.0f, 1.0f, 1.0f);
 vec3 diffuse = vec3(0.7f, 0.7f, 0.7f);
 vec3 ambient = vec3(0.6f, 0.6f, 0.6f);
@@ -15,25 +15,18 @@ vec3 ambient = vec3(0.6f, 0.6f, 0.6f);
 vec3 specular_ref = vec3(1.0f, 1.0f, 1.0f);
 vec3 diffuse_ref = vec3(1.0f, 0.5f, 0.0f);
 vec3 ambient_ref = vec3(1.0f, 1.0f, 1.0f);
-float specular_exponent = 100.0f;
+float specular_exponent = 32.0f;
 
 void main() {
-    vec3 ambient_intensity = ambient * ambient_ref;
+    vec3 ambient_component = ambient * ambient_ref;
 
-    vec3 light_position_eye = vec3(view * vec4(ligh_position, 1.0f));
-    vec3 distance_to_light_eye = light_position_eye - eye_position;
-    vec3 direction_to_light_eye = normalize(distance_to_light_eye);
-    float diffuse_comp = max(dot(eye_normal, direction_to_light_eye), 0.0f);
+    vec3 light_direction = normalize(light_position - frag_position);
+    float dot_prod = max(dot(light_direction, normal), 0.0f);
+    vec3 diffuse_component = diffuse * diffuse_ref * dot_prod;
 
-    vec3 diffuse_intensity = diffuse * diffuse_ref * diffuse_comp;
-
-    vec3 reflection_eye = reflect(-direction_to_light_eye, eye_normal);
-    vec3 surface_to_viewer_eye = normalize(-eye_position);
-    float dot_prod_specular = dot(reflection_eye, surface_to_viewer_eye);
-    dot_prod_specular = max(dot_prod_specular, 0.0f);
-    float specular_factor = pow(dot_prod_specular, specular_exponent);
-    
-    vec3 specular_intensity = specular * specular_ref * specular_factor;
-    
-    frag_color = vec4(specular_intensity + diffuse_intensity + ambient_intensity, 1.0f);
+    vec3 view_direction = normalize(-frag_position); // -light_position since we are in view space
+    vec3 halfway = normalize(view_direction + light_direction);
+    dot_prod = max(dot(halfway, normal), 0.0f);
+    vec3 specular_component = specular * specular_ref * pow(dot_prod, specular_exponent * 4.0f);
+    frag_color = vec4(ambient_component + diffuse_component + specular_component, 1.0f);
 }
