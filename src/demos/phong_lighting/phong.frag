@@ -15,7 +15,7 @@ vec3 ambient = vec3(0.6f, 0.6f, 0.6f);
 vec3 specular_ref = vec3(1.0f, 1.0f, 1.0f);
 vec3 diffuse_ref = vec3(1.0f, 0.5f, 0.0f);
 vec3 ambient_ref = vec3(1.0f, 1.0f, 1.0f);
-float specular_exponent = 32.0f;
+float specular_exponent = 128.0f;
 
 void main() {
     vec3 ambient_component = ambient * ambient_ref;

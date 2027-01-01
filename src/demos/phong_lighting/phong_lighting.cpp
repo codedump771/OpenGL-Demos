@@ -1,13 +1,15 @@
 #include "phong_lighting.hpp"
-#include "mesh.hpp"
-#include "shader_program.hpp"
+
 #include <glad/gl.h>
+
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <print>
 
-bool PhongLighting::init() {
+#include "mesh.hpp"
+#include "shader_program.hpp"
 
+bool PhongLighting::init() {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         std::println("[ERROR] SDL_Init failed: {}", SDL_GetError());
         return false;
@@ -47,16 +49,11 @@ bool PhongLighting::init() {
 }
 
 void PhongLighting::run() {
-
     Mesh cube = Mesh::cube();
     ShaderProgram shader(VERT_SHADER_DIR, FRAG_SHADER_DIR);
     shader.use();
 
-    const glm::mat4 projection = glm::perspective(
-        glm::radians(45.0f),
-        1.0f,
-        0.1f,
-        100.0f);
+    const glm::mat4 projection = glm::perspective(glm::radians(45.0f), 1.0f, 0.1f, 100.0f);
     shader.set_mat4("projection", projection);
 
     glm::mat4 model = glm::mat4(1.0f);
@@ -66,13 +63,13 @@ void PhongLighting::run() {
     glm::mat4 view = glm::mat4(1.0f);
     view = glm::translate(view, glm::vec3(0.0f, 0.0f, -3.0f));
     shader.set_mat4("view", view);
-    
+
     while (running_) {
         handle_input();
 
         glClearColor(0.2f, 0.6f, 0.8f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);       
-        
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+
         float time = static_cast<float>(SDL_GetTicks()) / 1000.0f;
 
         model = glm::rotate(model, 0.01f, glm::vec3(1.0f, 0.0f, 1.0f));
@@ -82,7 +79,7 @@ void PhongLighting::run() {
         cube.bind();
 
         cube.draw();
-        
+
         SDL_GL_SwapWindow(window_);
     }
 }
@@ -102,9 +99,7 @@ void PhongLighting::cleanup() {
     }
 }
 
-PhongLighting::~PhongLighting() {
-    cleanup();
-}
+PhongLighting::~PhongLighting() { cleanup(); }
 
 void PhongLighting::handle_input() {
     SDL_Event event;

@@ -1,0 +1,36 @@
+#pragma once
+
+#include <vector>
+
+#include "vertex.hpp"
+
+using Vertices = std::vector<Vertex>;
+using Indices = std::vector<uint32_t>;
+
+class Mesh {
+private:
+    Vertices vertices_;
+    uint32_t vao_, vbo_, ebo_;
+
+    void initialize();
+    void destroy();
+
+public:
+    explicit Mesh(const Vertices& vertices) : vertices_(vertices) { initialize(); }
+
+    Mesh(const Mesh& other);
+    Mesh& operator=(const Mesh& other);
+
+    Mesh(Mesh&& other);
+    Mesh& operator=(Mesh&& other);
+
+    ~Mesh() { destroy(); }
+
+    const Vertex* data() const { return vertices_.data(); }
+    size_t count() const { return vertices_.size(); }
+
+    void bind();
+    void draw();
+
+    static Mesh cube();
+};

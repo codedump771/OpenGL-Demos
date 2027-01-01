@@ -1,6 +1,7 @@
 #pragma once
 
 #include <glad/gl.h>
+
 #include <glm/glm.hpp>
 #include <string>
 #include <vector>
@@ -21,7 +22,7 @@ private:
 public:
     ShaderProgram(const std::vector<ShaderProps>& shaders) { initialize(shaders); }
     ShaderProgram(std::string_view vs, std::string_view fs) {
-        initialize({ { GL_VERTEX_SHADER, std::string(vs) }, { GL_FRAGMENT_SHADER, std::string(fs) } });
+        initialize({{GL_VERTEX_SHADER, std::string(vs)}, {GL_FRAGMENT_SHADER, std::string(fs)}});
     }
 
     ShaderProgram(const ShaderProgram& other) = delete;
@@ -29,10 +30,11 @@ public:
 
     ~ShaderProgram() { glDeleteProgram(program_id_); }
 
-    void use();
+    void use() const;
 
     void set_mat4(const std::string& name, const glm::mat4& mat) const {
-        glUniformMatrix4fv(glGetUniformLocation(program_id_, name.c_str()), 1, GL_FALSE, &mat[0][0]);
+        glUniformMatrix4fv(glGetUniformLocation(program_id_, name.c_str()), 1, GL_FALSE,
+                           &mat[0][0]);
     }
 
     void set_int(const std::string& name, int value) const {

@@ -1,9 +1,9 @@
 #include "shader_program.hpp"
+
 #include <fstream>
 #include <print>
 
 void ShaderProgram::initialize(const std::vector<ShaderProps>& shaders) {
-
     program_id_ = glCreateProgram();
 
     for (auto& props : shaders) {
@@ -60,6 +60,4 @@ void ShaderProgram::link() {
     }
 }
 
-void ShaderProgram::use() {
-    glUseProgram(program_id_);
-}
+void ShaderProgram::use() const { glUseProgram(program_id_); }

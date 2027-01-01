@@ -1,7 +1,9 @@
 #pragma once
 
-#include "vertex.hpp"
+#include <string_view>
 #include <vector>
+
+#include "vertex.hpp"
 
 using Vertices = std::vector<Vertex>;
 using Indices = std::vector<uint32_t>;
@@ -15,8 +17,7 @@ private:
     void destroy();
 
 public:
-    explicit Mesh(const Vertices& vertices)
-        : vertices_(vertices) { initialize(); }
+    explicit Mesh(const Vertices& vertices) : vertices_(vertices) { initialize(); }
 
     Mesh(const Mesh& other);
     Mesh& operator=(const Mesh& other);

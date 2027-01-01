@@ -11,7 +11,7 @@ set(CMAKE_BUILD_TYPE Release)
 
 include(FetchContent)
 
-FetchContent_Declare( SDL3  
+FetchContent_Declare(SDL3
     GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
     GIT_TAG release-3.2.26
     GIT_SHALLOW TRUE
@@ -24,7 +24,7 @@ set(SDL_STATIC OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(SDL3)
 
-FetchContent_Declare( glm
+FetchContent_Declare(glm
     GIT_REPOSITORY https://github.com/g-truc/glm.git    
     GIT_TAG 1.0.3
     GIT_SHALLOW TRUE
@@ -45,7 +45,6 @@ add_library(glad STATIC ${GLAD_SOURCE_DIR}/gl.c)
 target_include_directories(glad PUBLIC ${GLAD_INCLUDE_DIR})
 
 set(SOURCES
-    src/utils/mesh.cpp
     src/utils/shader_program.cpp
 )
 
@@ -60,17 +59,6 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
     glad 
 )
 
-set(DEMOS "src/demos")
-
-function(add_demo name) 
-    add_executable(${name} ${ARGN})
-    target_link_libraries(${name} PRIVATE ${PROJECT_NAME})
-endfunction()
-
-add_demo(camera_demo
-    ${DEMOS}/camera_demo/camera_demo.cpp
-)
-
-add_demo(phong_lighting
-    ${DEMOS}/phong_lighting/phong_lighting.cpp
-)
+add_subdirectory(src/demos/camera_demo)
+add_subdirectory(src/demos/phong_lighting)
+add_subdirectory(src/demos/model_loading)
