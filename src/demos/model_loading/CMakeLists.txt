@@ -13,7 +13,6 @@ FetchContent_MakeAvailable(assimp)
 
 add_executable(model_loading
     model_loading.cpp
-    mesh.cpp
     model.cpp
     texture.cpp
 )

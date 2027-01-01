@@ -3,11 +3,13 @@
 #include <assimp/scene.h>
 #include <assimp/texture.h>
 
-#include <string_view>
 #include <vector>
 
-#include "mesh.hpp"
+#include "vertex.hpp"
 #include "texture.hpp"
+
+using Vertices = std::vector<Vertex>;
+using Indices = std::vector<uint32_t>;
 
 class Model {
 public:
@@ -16,7 +18,6 @@ public:
     void draw();
 
 private:
-    std::vector<Mesh> meshes_;
     std::string dir_;
     bool load_model(const std::string& dir);
     bool init_from_scene(const aiScene* scene, const std::string& dir);

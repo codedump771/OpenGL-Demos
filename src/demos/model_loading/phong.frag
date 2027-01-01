@@ -8,11 +8,11 @@ in vec3 frag_position;
 in vec3 normal;
 
 vec3 light_position = vec3(1.2f, 1.0f, 2.0f);
-vec3 specular = vec3(1.0f, 1.0f, 1.0f);
+vec3 specular = vec3(0.2f, 0.2f, 0.2f);
 vec3 diffuse = vec3(0.7f, 0.7f, 0.7f);
 vec3 ambient = vec3(0.6f, 0.6f, 0.6f);
 
-vec3 specular_ref = vec3(1.0f, 1.0f, 1.0f);
+vec3 specular_ref = vec3(0.2f, 0.2f, 0.2f);
 vec3 diffuse_ref = vec3(1.0f, 0.5f, 0.0f);
 vec3 ambient_ref = vec3(1.0f, 1.0f, 1.0f);
 float specular_exponent = 128.0f;

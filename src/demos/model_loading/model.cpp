@@ -15,7 +15,7 @@ bool Model::load_model(const std::string& dir) {
                                           aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices);
 
     if (!scene) {
-        std::println(stderr, "[ERROR] failed parsing {}", Importer.GetErrorString());
+        std::println(stderr, "[ERROR] failed parsing: {}", Importer.GetErrorString());
         return false;
     }
 

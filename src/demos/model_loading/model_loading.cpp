@@ -9,7 +9,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <print>
 
-#include "mesh.hpp"
+#include "model.hpp"
 #include "shader_program.hpp"
 
 bool ModelLoading::init() {
@@ -23,7 +23,7 @@ bool ModelLoading::init() {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
 
-    window_ = SDL_CreateWindow("Phong Lighting", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_OPENGL);
+    window_ = SDL_CreateWindow("Model Loading", WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_OPENGL);
     if (!window_) {
         std::println("[ERROR] SDL_CreateWindow failed: {}", SDL_GetError());
         return false;
@@ -52,7 +52,9 @@ bool ModelLoading::init() {
 }
 
 void ModelLoading::run() {
-    Mesh cube = Mesh::cube();
+
+    Model suzanne = Model("media/Suzanne.obj");
+    
     ShaderProgram shader(VERT_SHADER_DIR, FRAG_SHADER_DIR);
     shader.use();
 
@@ -75,14 +77,12 @@ void ModelLoading::run() {
 
         float time = static_cast<float>(SDL_GetTicks()) / 1000.0f;
 
-        model = glm::rotate(model, 0.01f, glm::vec3(1.0f, 0.0f, 1.0f));
+        model = glm::rotate(model, 0.01f, glm::vec3(0.0f, 1.0f, 0.0f));
         shader.set_mat4("model", model);
-
+        
         shader.use();
-        cube.bind();
-
-        cube.draw();
-
+        suzanne.draw();
+        
         SDL_GL_SwapWindow(window_);
     }
 }
